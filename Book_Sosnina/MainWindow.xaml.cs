@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.IO;
+using System.Xml.Linq;
 
 
 
@@ -110,7 +111,7 @@ namespace Book_Sosnina
 
         private void Save(object sender, RoutedEventArgs e)
         {
-            StreamWriter sw = new StreamWriter(Path, false, Encoding.UTF8);
+            StreamWriter sw = new StreamWriter(Path, true, Encoding.UTF8);
             foreach (Classes.Book Book in AllBooks)
             {
                 string genreNames = "";
@@ -173,10 +174,18 @@ namespace Book_Sosnina
                     {
                         string gname = gNames[i].Trim();
                         Classes.Genre found = AllGenres.Find(x => x.Name == gname);
-
+                        //если нет
                         if (found == null)
                         {
-                            found = new Classes.Genre(0, gname);
+                            // присваиваем айди
+                            int maxId = 0;
+                            for (int j = 0; j < AllGenres.Count; j++)
+                            {
+                                if (AllGenres[j].Id > maxId)
+                                    maxId = AllGenres[j].Id;
+                            }
+
+                            found = new Classes.Genre(maxId + 1, gname);
                             AllGenres.Add(found);
                         }
 
@@ -192,10 +201,18 @@ namespace Book_Sosnina
                     {
                         string aname = aNames[i].Trim();
                         Classes.Author found = AllAuthors.Find(x => x.FIO == aname);
-
+                        //если нет
                         if (found == null)
                         {
-                            found = new Classes.Author(0, aname);
+                            // присваиваем айди
+                            int maxId = 0;
+                            for (int j = 0; j < AllAuthors.Count; j++)
+                            {
+                                if (AllAuthors[j].Id > maxId)
+                                    maxId = AllAuthors[j].Id;
+                            }
+
+                            found = new Classes.Author(maxId + 1, aname);
                             AllAuthors.Add(found);
                         }
 
@@ -209,6 +226,14 @@ namespace Book_Sosnina
             sr.Close();
 
             AllBooks = loadedBooks;
+
+            //обнов выпад списки
+            cbAuthors.Items.Clear();
+            cbGenres.Items.Clear();
+            cbYear.Items.Clear();
+            AddAuthors();
+            AddGenres();
+            AddYear();
 
             CreateUI(AllBooks);
 
