@@ -4,15 +4,15 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Book_Sosnina.Elements"
-             mc:Ignorable="d">
+             mc:Ignorable="d" d:DesignWidth="87.75" d:DesignHeight="133.5">
     <Grid Height="100" Background="#FF6AADED" Margin="0,0,0,10" >
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Name="tbName" Text="" Margin="10,10,10,0" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" Grid.ColumnSpan="3"/>
-        <TextBlock Name="tbGenre" Text="" Margin="10,35,10,10" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" />
-        <TextBlock Name="tbAuthors" Text="" Margin="10,35,10,10" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" Grid.Column="1"/>
+        <TextBlock Name="tbName" Text="" Margin="10,10,10,0" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" Grid.ColumnSpan="2"/>
+        <TextBlock Name="tbGenre" Text="" Margin="10,35,10,10" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" Grid.ColumnSpan="1" />
+        <TextBlock Name="tbAuthors" Text="" Margin="10,35,10,0" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" Grid.ColumnSpan="1" Grid.Column="1" />
     </Grid>
 </UserControl>

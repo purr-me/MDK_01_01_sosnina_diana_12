@@ -8,12 +8,13 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>Book_Sosnina</RootNamespace>
     <AssemblyName>Book_Sosnina</AssemblyName>
-    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -69,7 +70,7 @@
     </Compile>
     <Compile Include="Classes\Author.cs" />
     <Compile Include="Classes\Book.cs" />
-    <Compile Include="Classes\Ganre.cs" />
+    <Compile Include="Classes\Genre.cs" />
     <Compile Include="Elements\Element.xaml.cs">
       <DependentUpon>Element.xaml</DependentUpon>
     </Compile>

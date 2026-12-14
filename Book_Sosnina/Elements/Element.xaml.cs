@@ -24,7 +24,7 @@ namespace Book_Sosnina.Elements
         {
             InitializeComponent();
             tbName.Text = "Наименование: " + Book.Name;
-            tbGenre.Text = "Жанры: " + Book.ToGanres();
+            tbGenre.Text = "Жанры: " + Book.ToGenres();
             tbAuthors.Text = "Авторы: " + Book.ToAuthors();
         }
     }
