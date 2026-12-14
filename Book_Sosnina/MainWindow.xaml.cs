@@ -12,6 +12,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
+
+
 
 namespace Book_Sosnina
 {
@@ -23,6 +26,10 @@ namespace Book_Sosnina
         public List<Classes.Author> AllAuthors = Classes.Author.AllAuthors();
         public List<Classes.Genre> AllGenres = Classes.Genre.AllGenres();
         public List<Classes.Book> AllBooks = Classes.Book.AllBook();
+
+
+        private const string Path = @"E:\3 курс\МДК 01.01 Ощепков\books.txt";
+
 
         public MainWindow()
         {
@@ -100,5 +107,113 @@ namespace Book_Sosnina
         private void Search_Book(object sender, KeyEventArgs e) => Search();
 
         private void SelectAuthors(object sender, SelectionChangedEventArgs e) => Search();
+
+        private void Save(object sender, RoutedEventArgs e)
+        {
+            StreamWriter sw = new StreamWriter(Path, false, Encoding.UTF8);
+            foreach (Classes.Book Book in AllBooks)
+            {
+                string genreNames = "";
+                for (int i = 0; i < Book.Genres.Count; i++)
+                {
+                    genreNames += Book.Genres[i].Name;
+                    if (i < Book.Genres.Count - 1)
+                        genreNames += ",";
+                }
+
+                string authorNames = "";
+                for (int i = 0; i < Book.Authors.Count; i++)
+                {
+                    authorNames += Book.Authors[i].FIO;
+                    if (i < Book.Authors.Count - 1)
+                        authorNames += ",";
+                }
+
+                sw.WriteLine(Book.Id + "|" + Book.Name + "|" + genreNames + "|" + authorNames + "|" + Book.Year);
+            }
+
+            sw.Close();
+            MessageBox.Show("Данные сохранены");
+
+        }
+
+        private void Open(object sender, RoutedEventArgs e)
+        {
+            if (!File.Exists(Path))
+            {
+                MessageBox.Show("Файл не найден");
+                return;
+            }
+            List<Classes.Book> loadedBooks = new List<Classes.Book>();
+            StreamReader sr = new StreamReader(Path, Encoding.UTF8);
+
+            while (!sr.EndOfStream)
+            {
+                string line = sr.ReadLine();
+
+                if (line.Trim() == "")
+                    continue;
+
+                string[] p = line.Split('|');
+
+                if (p.Length != 5)
+                    continue;
+
+                int id = int.Parse(p[0]);
+                string name = p[1];
+                string genreNamesStr = p[2];
+                string authorNamesStr = p[3];
+                int year = int.Parse(p[4]);
+
+                List<Classes.Genre> bookGenres = new List<Classes.Genre>();
+                if (genreNamesStr != "")
+                {
+                    string[] gNames = genreNamesStr.Split(',');
+                    for (int i = 0; i < gNames.Length; i++)
+                    {
+                        string gname = gNames[i].Trim();
+                        Classes.Genre found = AllGenres.Find(x => x.Name == gname);
+
+                        if (found == null)
+                        {
+                            found = new Classes.Genre(0, gname);
+                            AllGenres.Add(found);
+                        }
+
+                        bookGenres.Add(found);
+                    }
+                }
+
+                List<Classes.Author> bookAuthors = new List<Classes.Author>();
+                if (authorNamesStr != "")
+                {
+                    string[] aNames = authorNamesStr.Split(',');
+                    for (int i = 0; i < aNames.Length; i++)
+                    {
+                        string aname = aNames[i].Trim();
+                        Classes.Author found = AllAuthors.Find(x => x.FIO == aname);
+
+                        if (found == null)
+                        {
+                            found = new Classes.Author(0, aname);
+                            AllAuthors.Add(found);
+                        }
+
+                        bookAuthors.Add(found);
+                    }
+                }
+
+                loadedBooks.Add(new Classes.Book(id, name, bookGenres, bookAuthors, year));
+            }
+
+            sr.Close();
+
+            AllBooks = loadedBooks;
+
+            CreateUI(AllBooks);
+
+            MessageBox.Show("Данные загружены из файла");
+
+        }
     }
 }
